@@ -120,15 +120,7 @@ require("nvim-tree").setup({
 	renderer = { group_empty = true },
 	filters = { custom = { "^.git$", ".DS_Store" } },
 })
-local tree = require("nvim-tree.api").tree
-vim.keymap.set("n", "<leader>t", tree.toggle, { desc = "Mostrar/ocultar árbol" })
-vim.keymap.set("n", "<leader>e", function()
-	if vim.bo.filetype == "NvimTree" then
-		vim.cmd("wincmd p") -- vuelve a la ventana anterior
-	else
-		tree.open({ find_file = true }) -- abre o enfoca el árbol en el archivo actual
-	end
-end, { desc = "Enfocar árbol / volver" })
+vim.keymap.set("n", "<leader>e", require("nvim-tree.api").tree.toggle, { desc = "Mostrar/ocultar árbol" })
 
 -- Git -------------------------------------------------------------------------
 local gitsigns = require("gitsigns")

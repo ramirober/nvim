@@ -1,10 +1,12 @@
 -- LSP nativo de Neovim. nvim-lspconfig solo aporta la config base de cada
 -- servidor (cmd, filetypes, root_markers). Mason instala los binarios.
 --
--- Atajos que Neovim ya trae (no hace falta definirlos):
---   K      hover              grn  rename           gra  code action
---   grr    referencias        gri  implementación   gO   símbolos del archivo
---   <C-s>  firma (insert)     ]d/[d  diagnóstico siguiente/anterior
+-- Atajos nativos de Neovim (esta config no define otros para LSP):
+--   K       hover               grn  rename            gra  code action
+--   <C-]>   ir a la definición  grr  referencias       gri  implementación
+--   gO      símbolos del archivo                       <C-w>d  ver diagnóstico
+--   ]d/[d   diagnóstico siguiente/anterior             <C-s>   firma (insert)
+-- Autocompletado: <C-n>/<C-p> para moverte, <C-y> para aceptar, <C-e> para cerrar.
 
 -- Ajustes por servidor --------------------------------------------------------
 vim.lsp.config("jdtls", {
@@ -69,21 +71,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
--- Tab: acepta el item elegido, o el primero si no hay ninguno elegido.
--- Enter: acepta solo si hay un item elegido; si no, salto de línea normal.
-vim.keymap.set("i", "<Tab>", function()
-	if vim.fn.pumvisible() == 1 then
-		return vim.fn.complete_info({ "selected" }).selected == -1 and "<C-n><C-y>" or "<C-y>"
-	end
-	return "<Tab>"
-end, { expr = true, desc = "Aceptar autocompletado" })
-vim.keymap.set("i", "<CR>", function()
-	if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected ~= -1 then
-		return "<C-y>"
-	end
-	return "<CR>"
-end, { expr = true, desc = "Aceptar autocompletado o salto de línea" })
-
 -- Diagnósticos ----------------------------------------------------------------
 vim.diagnostic.config({
 	virtual_text = { prefix = "●", spacing = 2 },
@@ -93,32 +80,8 @@ vim.diagnostic.config({
 	update_in_insert = false,
 })
 
--- Atajos propios --------------------------------------------------------------
--- Ordena imports. ts_ls usa un comando propio; el resto, la code action estándar.
-local function organize_imports()
-	local ts = vim.lsp.get_clients({ bufnr = 0, name = "ts_ls" })[1]
-	if ts then
-		ts:exec_cmd({
-			title = "Organize imports",
-			command = "_typescript.organizeImports",
-			arguments = { vim.api.nvim_buf_get_name(0) },
-		})
-	else
-		vim.lsp.buf.code_action({
-			context = { only = { "source.organizeImports" }, diagnostics = {} },
-			apply = true,
-		})
-	end
-end
-
-vim.keymap.set("n", "<leader>h", function()
-	vim.lsp.buf.hover({ max_width = 80 })
-end, { desc = "Hover" })
-vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename, { desc = "Rename" })
-vim.keymap.set("n", "<leader>g", vim.lsp.buf.definition, { desc = "Ir a la definición" })
-vim.keymap.set({ "n", "v" }, "<leader>.", vim.lsp.buf.code_action, { desc = "Code action" })
-vim.keymap.set("n", "<leader>w", vim.diagnostic.open_float, { desc = "Ver diagnóstico" })
-vim.keymap.set("n", "<leader>,", function()
-	vim.diagnostic.jump({ count = 1, float = true })
-end, { desc = "Diagnóstico siguiente" })
-vim.keymap.set("n", "<leader>o", organize_imports, { desc = "Ordenar imports" })
+-- Ordenar imports: no hay atajo nativo. El filtro de kind es jerárquico, así que
+-- "source.organizeImports" también toma "source.organizeImports.ts" de ts_ls.
+vim.keymap.set("n", "<leader>o", function()
+	vim.lsp.buf.code_action({ context = { only = { "source.organizeImports" }, diagnostics = {} }, apply = true })
+end, { desc = "Ordenar imports" })
