@@ -99,6 +99,8 @@ end, { desc = "Format file" })
 -- Buscador --------------------------------------------------------------------
 local fzf = require("fzf-lua")
 fzf.setup({
+	winopts = { preview = { hidden = true } },
+	fzf_opts = { ["--no-hscroll"] = true },
 	files = { formatter = "path.filename_first" },
 	grep = { formatter = "path.filename_first" },
 	buffers = { formatter = "path.filename_first" },
