@@ -53,8 +53,23 @@ vim.cmd.colorscheme("catppuccin")
 -- La rama main de nvim-treesitter solo instala parsers y queries.
 -- El resaltado lo activa vim.treesitter.start() en cada buffer.
 local parsers = {
-	"lua", "typescript", "tsx", "javascript", "html", "css", "json", "bash", "go",
-	"java", "haskell", "c", "markdown", "markdown_inline", "python", "toml", "yaml",
+	"lua",
+	"typescript",
+	"tsx",
+	"javascript",
+	"html",
+	"css",
+	"json",
+	"bash",
+	"go",
+	"java",
+	"haskell",
+	"c",
+	"markdown",
+	"markdown_inline",
+	"python",
+	"toml",
+	"yaml",
 }
 require("nvim-treesitter").install(parsers) -- no hace nada si ya están instalados
 
