@@ -117,7 +117,13 @@ fzf.setup({
 	winopts = { preview = { hidden = true } },
 	fzf_opts = { ["--no-hscroll"] = true },
 	files = { formatter = "path.filename_first" },
-	grep = { formatter = "path.filename_first" },
+	grep = {
+		formatter = "path.filename_first",
+		-- Búsqueda literal como VSCode: sin regex, los espacios y ( ) . * son texto.
+		-- Los globs siguen funcionando: `texto -- src/**`
+		rg_opts = "--column --line-number --no-heading --color=always --smart-case "
+			.. "--max-columns=4096 --fixed-strings -e",
+	},
 	buffers = { formatter = "path.filename_first" },
 })
 fzf.register_ui_select() -- vim.ui.select (code actions, etc.) usa fzf
@@ -135,7 +141,11 @@ require("nvim-tree").setup({
 	view = { width = 35 },
 	update_focused_file = { enable = true }, -- marca el archivo actual en el árbol
 	renderer = { group_empty = true },
-	filters = { custom = { "^.git$", ".DS_Store" } },
+	filters = {
+		dotfiles = false, -- muestra los archivos ocultos (.env, .config...)
+		git_ignored = false, -- muestra los archivos de .gitignore
+		custom = { "^.git$", ".DS_Store" },
+	},
 })
 vim.keymap.set("n", "<leader>e", require("nvim-tree.api").tree.toggle, { desc = "Mostrar/ocultar árbol" })
 
