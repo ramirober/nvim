@@ -11,7 +11,34 @@ vim.opt.wrap = false
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.signcolumn = "yes"
-vim.opt.termguicolors = true
+vim.opt.termguicolors = true -- colores hex: los usa catppuccin (plugins.lua)
+
+-- OPCIÓN SIN TEMA: usar los colores de la terminal (el tema de Ghostty).
+-- Sin termguicolors, Neovim usa los 16 colores ANSI y la terminal los pinta
+-- con su paleta. Para activarla:
+--   1. Descomenta este bloque.
+--   2. Comenta la línea `vim.opt.termguicolors = true` de arriba.
+--   3. Comenta `vim.cmd.colorscheme("catppuccin")` en plugins.lua.
+--
+-- vim.opt.termguicolors = false
+--
+-- -- El tema default deja varios grupos sin color. Les asigno un color ANSI:
+-- -- 1 rojo, 2 verde, 3 amarillo, 4 azul, 5 magenta, 6 cian, 8 gris (+8 = brillante)
+-- for group, color in pairs({
+-- 	Comment = 8,
+-- 	String = 2,
+-- 	Constant = 9,
+-- 	Function = 4,
+-- 	Statement = 5,
+-- 	PreProc = 5,
+-- 	Type = 3,
+-- 	Special = 6,
+-- 	Operator = 6,
+-- 	Delimiter = 7,
+-- 	LineNr = 8,
+-- }) do
+-- 	vim.api.nvim_set_hl(0, group, { ctermfg = color })
+-- end
 
 -- Oculta los "~" después del final del buffer
 vim.opt.fillchars = { eob = " " }
