@@ -140,7 +140,11 @@ vim.g.loaded_netrwPlugin = 1
 require("nvim-tree").setup({
 	view = { width = 35 },
 	update_focused_file = { enable = true }, -- marca el archivo actual en el árbol
-	renderer = { group_empty = true },
+	renderer = {
+		group_empty = true,
+		highlight_git = "name", -- colorea el nombre según git (ignorados en gris)
+		icons = { show = { git = false } }, -- sin íconos de git (◌ ★ ✗), solo colores
+	},
 	filters = {
 		dotfiles = false, -- muestra los archivos ocultos (.env, .config...)
 		git_ignored = false, -- muestra los archivos de .gitignore
